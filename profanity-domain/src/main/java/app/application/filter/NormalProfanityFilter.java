@@ -82,12 +82,15 @@ public class NormalProfanityFilter implements ProfanityFilter, AhocorasickFilter
     ElapsedStartAt start = ElapsedStartAt.now();
 
     ProfanityText.Cleaned cleaned = ProfanityText.cleanWithOffsets(text);
+    String lower = cleaned.text().toLowerCase(java.util.Locale.ROOT);
     Set<FilterWord> filterWords = new HashSet<>();
 
     for (Emit emit : trie.parseText(cleaned.text())) {
-      if (isAllowed(emit, allowedWords)) continue;
+      if (isAllowed(emit, allowedWords, lower, emit.getStart(), emit.getEnd())) continue;
       filterWords.add(toFilterWord(text, cleaned, emit));
     }
+    filterWords.addAll(spacedMatches(text, cleaned, allowedWords));
+
     Elapsed elapsed = Elapsed.end(start);
     log.debug("[NormalProfanityFilter] 전체 비속어 필터링 완료 (지연 시간 : {})", elapsed);
     return FilterResponse.create(text, filterWords, elapsed);
@@ -95,41 +98,17 @@ public class NormalProfanityFilter implements ProfanityFilter, AhocorasickFilter
 
   @Override
   public FilterWord firstMatched(String text) {
-    log.debug("[NormalProfanityFilter] 단일 비속어 필터링 시작");
-    if (text == null || text.isBlank()) {
-      return FilterWord.empty();
-    }
-
-    ElapsedStartAt start = ElapsedStartAt.now();
-
-    ProfanityText.Cleaned cleaned = ProfanityText.cleanWithOffsets(text);
-    Emit emit = trie.firstMatch(cleaned.text());
-
-    if (emit == null) {
-      return FilterWord.empty();
-    }
-
-    Elapsed elapsed = Elapsed.end(start);
-    log.debug("[NormalProfanityFilter] 단일 비속어 필터링 완료 (지연 시간 : {})", elapsed);
-    return toFilterWord(text, cleaned, emit);
+    return firstMatched(text, Set.of());
   }
 
   /** 첫 검출이 허용 단어이면 그 뒤의 검출을 찾아야 하므로 전체를 훑습니다. 결과를 뒤에서 걸러 내면 허용 단어 뒤에 있는 실제 비속어를 놓칩니다. */
   @Override
   public FilterWord firstMatched(String text, Set<String> allowedWords) {
-    if (allowedWords == null || allowedWords.isEmpty()) {
-      return firstMatched(text);
-    }
-    if (text == null || text.isBlank()) {
-      return FilterWord.empty();
-    }
-
-    ProfanityText.Cleaned cleaned = ProfanityText.cleanWithOffsets(text);
-    for (Emit emit : trie.parseText(cleaned.text())) {
-      if (isAllowed(emit, allowedWords)) continue;
-      return toFilterWord(text, cleaned, emit);
-    }
-    return FilterWord.empty();
+    return allMatched(text, allowedWords).filterWords().stream()
+        .min(
+            java.util.Comparator.comparingInt(FilterWord::startIndex)
+                .thenComparingInt(FilterWord::endIndex))
+        .orElse(FilterWord.empty());
   }
 
   /** 검출 구간을 원문 위치로 옮깁니다. 사이에 끼운 기호(`바-보`)는 원문 조각에 그대로 포함됩니다. */
@@ -139,9 +118,49 @@ public class NormalProfanityFilter implements ProfanityFilter, AhocorasickFilter
     return FilterWord.create(text.substring(startPos, endPos), startPos, endPos);
   }
 
-  private static boolean isAllowed(Emit emit, Set<String> allowedWords) {
-    return allowedWords != null
-        && !allowedWords.isEmpty()
-        && allowedWords.contains(ProfanityText.comparisonKey(emit.getKeyword()));
+  private static boolean isAllowed(
+      Emit emit, Set<String> allowedWords, String normalizedText, int start, int end) {
+    if (allowedWords == null || allowedWords.isEmpty()) return false;
+    if (allowedWords.contains(ProfanityText.comparisonKey(emit.getKeyword()))) return true;
+    String lower = normalizedText;
+    for (String allowed : allowedWords) {
+      if (allowed == null || allowed.isEmpty()) continue;
+      int from = Math.max(0, end - allowed.length() + 1);
+      int at = lower.indexOf(allowed, from);
+      if (at >= 0 && at <= start && at + allowed.length() > end) return true;
+    }
+    return false;
+  }
+
+  private static final java.util.regex.Pattern SPACED_HANGUL =
+      java.util.regex.Pattern.compile(
+          "(?<![가-힣a-zA-Z])(?:[가-힣][ \\t]+(?=[가-힣](?![가-힣a-zA-Z])))++[가-힣](?![가-힣a-zA-Z])");
+
+  private Set<FilterWord> spacedMatches(
+      String text, ProfanityText.Cleaned cleaned, Set<String> allowedWords) {
+    Set<FilterWord> matches = new HashSet<>();
+    String lower = cleaned.text().toLowerCase(java.util.Locale.ROOT);
+    java.util.regex.Matcher runs = SPACED_HANGUL.matcher(cleaned.text());
+    while (runs.find()) {
+      StringBuilder compact = new StringBuilder();
+      java.util.List<Integer> positions = new java.util.ArrayList<>();
+      for (int i = runs.start(); i < runs.end(); i++) {
+        char c = cleaned.text().charAt(i);
+        if (c < '가' || c > '힣') continue;
+        compact.append(c);
+        positions.add(i);
+      }
+      for (Emit emit : trie.parseText(compact.toString())) {
+        int start = positions.get(emit.getStart());
+        int end = positions.get(emit.getEnd());
+        if (isAllowed(emit, allowedWords, lower, start, end)) continue;
+        int originalStart = cleaned.originalStart(start);
+        int originalEnd = cleaned.originalEnd(end);
+        matches.add(
+            FilterWord.create(
+                text.substring(originalStart, originalEnd), originalStart, originalEnd));
+      }
+    }
+    return matches;
   }
 }
