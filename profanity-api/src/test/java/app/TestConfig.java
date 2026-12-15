@@ -3,15 +3,14 @@ package app;
 import app.application.filter.ProfanityHandler;
 import app.application.whitelist.WhitelistResolver;
 import app.test.support.fake.FakeProfanityHandler;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.module.SimpleModule;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 @TestConfiguration
 public class TestConfig {
@@ -34,11 +33,6 @@ public class TestConfig {
 
   @Bean
   public ObjectMapper objectMapper() {
-    ObjectMapper objectMapper = new ObjectMapper();
-    objectMapper.registerModule(new JavaTimeModule());
-    // 커스텀 모듈 등록
-    SimpleModule customModule = new SimpleModule();
-    objectMapper.registerModule(customModule);
-    return objectMapper;
+    return JsonMapper.builder().build();
   }
 }

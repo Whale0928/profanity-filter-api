@@ -13,12 +13,12 @@ import app.e2e.client.ApiCallResponse;
 import app.e2e.client.WordManagementApiClient;
 import app.e2e.client.WordRequestResult;
 import app.test.support.reader.WordManagementRequestReader;
-import com.fasterxml.jackson.core.type.TypeReference;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import tools.jackson.core.type.TypeReference;
 
 class WordManagementE2ETest extends AbstractApiTester {
 

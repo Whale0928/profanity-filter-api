@@ -5,9 +5,9 @@ import app.core.data.response.FilterApiResponse;
 import app.dto.request.ApiRequest;
 import app.presentation.ProfanityController;
 import app.test.support.fixture.SeedApiKey;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * {@link ProfanityController}의 HTTP 계약을 호출하는 E2E 테스트용 client.

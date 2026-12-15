@@ -12,11 +12,11 @@ import app.core.data.response.constant.StatusCode;
 import app.dto.request.ApiRequest;
 import app.e2e.client.ApiCallResponse;
 import app.e2e.client.ProfanityApiClient;
-import com.fasterxml.jackson.core.type.TypeReference;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
+import tools.jackson.core.type.TypeReference;
 
 class ProfanityFilterE2ETest extends AbstractApiTester {
 

@@ -1,7 +1,7 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.4.0'
-    id 'io.spring.dependency-management' version '1.1.6'
+    id 'org.springframework.boot' version '4.2.0'
+    id 'io.spring.dependency-management' version '1.1.7'
     id 'com.diffplug.spotless' version '6.25.0' apply false
     id 'jacoco'
 }
@@ -21,8 +21,8 @@ allprojects {
     }
 
     java {
-        sourceCompatibility = '21'
-        targetCompatibility = '21'
+        sourceCompatibility = '25'
+        targetCompatibility = '25'
     }
 }
 
@@ -38,7 +38,7 @@ subprojects {
 
     spotless {
         java {
-            googleJavaFormat()
+            googleJavaFormat('1.28.0')
             removeUnusedImports()
             trimTrailingWhitespace()
             endWithNewline()
@@ -46,7 +46,7 @@ subprojects {
     }
 
     jacoco {
-        toolVersion = '0.8.12'
+        toolVersion = '0.8.16'
     }
 
     dependencies {
