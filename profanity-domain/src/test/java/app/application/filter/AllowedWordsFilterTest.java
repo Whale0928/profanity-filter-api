@@ -32,6 +32,76 @@ class AllowedWordsFilterTest {
         .collect(java.util.stream.Collectors.toSet());
   }
 
+  @Test
+  void allowedPhraseIgnoresAsciiCase() {
+    assertThat(filter.allMatched("A바보물 바보", allowed("a바보물")).filterWords())
+        .containsExactly(FilterWord.create("바보", 5, 7));
+  }
+
+  @Test
+  @DisplayName("긴 음절 분리 입력을 안전하게 처리한다")
+  void handlesLongSpaced() {
+    assertThat(filter.allMatched("가 ".repeat(5000) + "나").filterWords()).isEmpty();
+    assertThat(filter.allMatched("가 ".repeat(5000) + "나다").filterWords()).isEmpty();
+  }
+
+  @Test
+  @DisplayName("이모지와 탭을 포함해 원문 위치를 보존한다")
+  void spacedVariantKeepsUtf16Offsets() {
+    assertThat(filter.allMatched("😀바\t보!").filterWords())
+        .containsExactly(FilterWord.create("바\t보", 2, 5));
+  }
+
+  @Test
+  @DisplayName("띄어 쓴 허용 표현 안의 검출만 제외한다")
+  void allowsSpacedPhrase() {
+    assertThat(filter.allMatched("바 보 풀", allowed("바 보 풀")).filterWords()).isEmpty();
+  }
+
+  @Test
+  void spacedSyllablesKeepOriginalOffsets() {
+    assertThat(filter.allMatched("앞 바 보 뒤").filterWords())
+        .containsExactly(FilterWord.create("바 보", 2, 5));
+  }
+
+  @Test
+  void allowedPhraseOnlySuppressesCoveredOccurrence() {
+    assertThat(filter.allMatched("바보풀 바보", allowed("바보풀")).filterWords())
+        .containsExactly(FilterWord.create("바보", 4, 6));
+  }
+
+  @Test
+  void unrelatedAllowedPhraseDoesNotSuppressMatch() {
+    assertThat(filter.allMatched("바보", allowed("바")).filterWords())
+        .containsExactly(FilterWord.create("바보", 0, 2));
+  }
+
+  @Test
+  void spacedVariantHonorsDictionaryAllow() {
+    assertThat(filter.allMatched("바 보", allowed("바보")).filterWords()).isEmpty();
+  }
+
+  @Test
+  void firstMatchPrefersEarlierSpacedVariant() {
+    assertThat(filter.firstMatched("바 보 바보")).isEqualTo(FilterWord.create("바 보", 0, 3));
+  }
+
+  @Test
+  void firstMatchRespectsAllowedPhrase() {
+    assertThat(filter.firstMatched("바보풀 바보", allowed("바보풀")))
+        .isEqualTo(FilterWord.create("바보", 4, 6));
+  }
+
+  @Test
+  void firstMatchAllowsSpacedVariant() {
+    assertThat(filter.firstMatched("바 보", allowed("바보"))).isEqualTo(FilterWord.empty());
+  }
+
+  @Test
+  void adjacentMultiSyllableWordIsNotCompacted() {
+    assertThat(filter.allMatched("바 보다").filterWords()).isEmpty();
+  }
+
   @Nested
   @DisplayName("전체 검출은")
   class AllMatched {
