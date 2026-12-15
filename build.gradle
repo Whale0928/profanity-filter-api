@@ -21,8 +21,8 @@ allprojects {
     }
 
     java {
-        sourceCompatibility = '21'
-        targetCompatibility = '21'
+        sourceCompatibility = '25'
+        targetCompatibility = '25'
     }
 }
 
@@ -38,7 +38,7 @@ subprojects {
 
     spotless {
         java {
-            googleJavaFormat()
+            googleJavaFormat('1.28.0')
             removeUnusedImports()
             trimTrailingWhitespace()
             endWithNewline()
@@ -46,7 +46,7 @@ subprojects {
     }
 
     jacoco {
-        toolVersion = '0.8.12'
+        toolVersion = '0.8.16'
     }
 
     dependencies {

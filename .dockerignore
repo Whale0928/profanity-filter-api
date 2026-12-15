@@ -1,0 +1,9 @@
+.git
+.gradle
+**/.gradle
+**/build
+.idea
+**/node_modules
+module.secrets
+.env*
+**/.env*
