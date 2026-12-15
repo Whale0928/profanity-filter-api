@@ -1,8 +1,8 @@
 package app.e2e.client;
 
 import app.presentation.HealthController;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * {@link HealthController}의 HTTP 계약을 호출하는 E2E 테스트용 client.

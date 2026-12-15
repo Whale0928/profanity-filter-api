@@ -10,7 +10,6 @@ import app.application.auth.LoginAuthService;
 import app.core.data.response.constant.StatusCode;
 import app.domain.user.OAuthLoginProfile;
 import app.domain.user.OAuthProvider;
-import com.fasterxml.jackson.databind.JsonNode;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -19,6 +18,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
+import tools.jackson.databind.JsonNode;
 
 class AuthE2ETest extends AbstractApiTester {
   private static final String REFRESH_COOKIE = "PF_LOGIN_REFRESH";

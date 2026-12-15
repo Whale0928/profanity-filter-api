@@ -4,12 +4,12 @@ import app.core.data.response.ApiResponse;
 import app.dto.request.WordRequest;
 import app.presentation.WordManagementController;
 import app.test.support.fixture.SeedApiKey;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * {@link WordManagementController}의 HTTP 계약을 호출하는 E2E 테스트용 client.

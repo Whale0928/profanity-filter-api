@@ -2,14 +2,14 @@ package app.e2e;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.MissingNode;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.MissingNode;
 
 class OpenApiSpecE2ETest extends AbstractApiTester {
 
@@ -50,7 +50,8 @@ class OpenApiSpecE2ETest extends AbstractApiTester {
         .isEqualTo("https://api.kr-filter.com");
     assertThat(countOperations(body.path("paths"))).isEqualTo(5);
     body.path("paths")
-        .fieldNames()
+        .propertyNames()
+        .iterator()
         .forEachRemaining(
             path ->
                 assertThat(path)
@@ -194,7 +195,7 @@ class OpenApiSpecE2ETest extends AbstractApiTester {
                     "/responses/200/content/application~1json/examples/asyncAccepted/value/status/code")
                 .asInt())
         .isEqualTo(2020);
-    assertThat(operation.path("parameters").findValuesAsText("name"))
+    assertThat(operation.path("parameters").findValuesAsString("name"))
         .as("ApiKeyAuth security scheme과 중복되는 x-api-key 헤더 파라미터를 노출하면 안 된다")
         .doesNotContain("request", "x-api-key");
 
@@ -212,7 +213,7 @@ class OpenApiSpecE2ETest extends AbstractApiTester {
     assertThat(wordParameter.path("in").asText())
         .as("word는 query 파라미터로 렌더링되어야 한다")
         .isEqualTo("query");
-    assertThat(advancedParameters.findValuesAsText("name"))
+    assertThat(advancedParameters.findValuesAsString("name"))
         .as("ApiKeyAuth security scheme과 중복되는 x-api-key 헤더 파라미터를 노출하면 안 된다")
         .doesNotContain("x-api-key");
     assertThat(
@@ -253,7 +254,7 @@ class OpenApiSpecE2ETest extends AbstractApiTester {
         Set.of("get", "post", "put", "patch", "delete", "head", "options", "trace");
     int count = 0;
     for (JsonNode pathItem : paths) {
-      var fields = pathItem.fieldNames();
+      var fields = pathItem.propertyNames().iterator();
       while (fields.hasNext()) {
         if (methods.contains(fields.next())) {
           count++;

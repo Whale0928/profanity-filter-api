@@ -7,7 +7,6 @@ import app.application.auth.LoginAuthService;
 import app.domain.user.OAuthLoginProfile;
 import app.domain.user.OAuthProvider;
 import app.test.support.fixture.SeedApiKeys;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -28,6 +27,7 @@ import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import tools.jackson.databind.JsonNode;
 
 /**
  * 허용 단어 그룹(ADR 0009)을 여러 계정과 API Key로 검증합니다.

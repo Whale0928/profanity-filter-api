@@ -4,17 +4,17 @@ import app.ProfanityFilterApplication;
 import app.application.filter.AhocorasickFilter;
 import app.test.support.container.MySqlTestContainer;
 import app.test.support.probe.RecordProbe;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.cache.CacheManager;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import org.testcontainers.mysql.MySQLContainer;
+import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest(
     classes = ProfanityFilterApplication.class,

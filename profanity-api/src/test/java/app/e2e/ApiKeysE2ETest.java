@@ -10,7 +10,6 @@ import app.core.data.response.constant.StatusCode;
 import app.domain.user.OAuthLoginProfile;
 import app.domain.user.OAuthProvider;
 import app.test.support.fixture.SeedApiKeys;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
@@ -23,6 +22,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
+import tools.jackson.databind.JsonNode;
 
 class ApiKeysE2ETest extends AbstractApiTester {
   @Autowired private MockMvc mockMvc;

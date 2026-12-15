@@ -19,26 +19,25 @@ import app.security.authentication.AuthenticationService;
 import app.security.filter.AuthenticationRoutePolicy;
 import app.security.filter.CustomAccessDeniedHandler;
 import app.security.filter.CustomAuthenticationEntryPoint;
-import app.security.filter.CustomAuthenticationFilter;
 import app.security.filter.RequestCredentialResolver;
 import app.security.login.LoginSessionProperties;
 import app.test.support.config.SecurityFakeStubConfig;
 import app.test.support.fake.FakeApiKeyMetadataReader;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import tools.jackson.databind.ObjectMapper;
 
 @WebMvcTest(controllers = ProfanityController.class)
 @ExtendWith(OutputCaptureExtension.class)
@@ -46,7 +45,6 @@ import org.springframework.test.web.servlet.MockMvc;
   TestConfig.class,
   SecurityFakeStubConfig.class,
   SecurityConfig.class,
-  CustomAuthenticationFilter.class,
   CustomAuthenticationEntryPoint.class,
   CustomAccessDeniedHandler.class,
   AuthenticationService.class,

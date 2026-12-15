@@ -7,7 +7,7 @@ junit-jupiter = "5.10.2"
 commons-lang3 = "3.18.0"
 testcontainers = "2.0.5"
 flyway = "11.20.3"
-springdoc = "2.8.17"
+springdoc = "3.3.0"
 swagger-annotations = "2.2.47"
 archunit = "1.4.1"
 

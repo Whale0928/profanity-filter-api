@@ -4,8 +4,8 @@ import app.core.data.manage.response.ResultMessage;
 import app.presentation.SyncController;
 import app.test.support.fixture.SeedApiKey;
 import app.test.support.fixture.SeedManageAccount;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * {@link SyncController}의 HTTP 계약을 호출하는 E2E 테스트용 client.

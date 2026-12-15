@@ -10,12 +10,12 @@ import app.core.data.response.ApiResponse;
 import app.core.data.response.constant.StatusCode;
 import app.e2e.client.ApiCallResponse;
 import app.e2e.client.SyncApiClient;
-import com.fasterxml.jackson.core.type.TypeReference;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
+import tools.jackson.core.type.TypeReference;
 
 class SyncE2ETest extends AbstractApiTester {
 

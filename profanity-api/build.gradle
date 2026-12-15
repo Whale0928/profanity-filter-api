@@ -8,6 +8,8 @@ configurations {
 }
 
 dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-flyway'
+    testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
     implementation project(':profanity-storage:rdb')
     implementation project(':profanity-storage:redis')
     implementation project(':profanity-domain')
@@ -19,7 +21,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
     implementation 'org.springframework.security:spring-security-oauth2-jose'
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
-    implementation 'org.springframework.boot:spring-boot-starter-aop'
+    implementation 'org.springframework.boot:spring-boot-starter-aspectj'
 
     // documentation
     implementation libs.springdoc.openapi.starter.webmvc.api
